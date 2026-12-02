@@ -3,17 +3,49 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Escola Modelo Solidária — Projeto de Extensão</title>
+  <title>Escola de Superdotados Prof. Xavier — Aqui seu filho virá um gênio</title>
 
   <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            preto: {
+              50: '#f4f4f5',
+              100: '#e4e4e7',
+              200: '#d4d4d8',
+              300: '#a1a1aa',
+              600: '#52525b',
+              700: '#3f3f46',
+              800: '#27272a',
+              900: '#18181b',
+              950: '#09090b',
+            },
+            amarelo: {
+              100: '#fef9c3',
+              200: '#fef08a',
+              300: '#fde047',
+              400: '#facc15',
+              500: '#eab308',
+              600: '#ca8a04',
+            }
+          },
+          fontFamily: {
+            sans: ['Poppins', 'sans-serif'],
+          }
+        }
+      }
+    }
+  </script>
 
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700&display=swap" rel="stylesheet">
 
   <link rel="manifest" href="./manifest.webmanifest">
-  <meta name="theme-color" content="#1d4ed8">
-  
+  <meta name="theme-color" content="#09090b">
+
   <style>
     *,
     *::before,
@@ -36,7 +68,8 @@
     img,
     video,
     iframe,
-    canvas {
+    canvas,
+    svg {
       max-width: 100%;
     }
 
@@ -58,34 +91,42 @@
   </style>
 </head>
 
-<body class="min-h-screen w-full overflow-x-hidden bg-blue-50 text-blue-950">
+<body id="app" class="min-h-screen w-full overflow-x-hidden bg-preto-100 text-preto-950">
 
   <a href="#conteudo-principal"
-     class="sr-only focus:not-sr-only focus:absolute focus:top-2 focus:left-2 bg-blue-900 text-yellow-300 px-3 py-2 rounded font-semibold">
+     class="sr-only focus:not-sr-only focus:absolute focus:top-2 focus:left-2 bg-preto-950 text-amarelo-400 px-3 py-2 rounded font-semibold">
     Ir para o conteúdo principal
   </a>
 
-  <header class="w-full bg-blue-100 text-blue-950 border-b-4 border-yellow-400 shadow-sm">
-    <div class="max-w-5xl mx-auto px-4 py-6 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3">
-      <div>
-        <span class="inline-block bg-yellow-400 text-blue-950 text-xs font-bold uppercase tracking-wider px-2.5 py-0.5 rounded-full mb-1">
-          Projeto de Extensão
-        </span>
-        <h1 class="text-2xl font-bold text-blue-950 sm:text-3xl">
-          Escola Modelo Solidária
-        </h1>
-        <p class="mt-1 text-blue-900">
-          Site acessível, responsivo e instalável (PWA).
-        </p>
+  <!-- Cabeçalho Preto com Amarelo e Brasão da Escola -->
+  <header class="w-full bg-preto-950 text-white border-b-4 border-amarelo-400 shadow-md">
+    <div class="max-w-5xl mx-auto px-4 py-6 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
+      <div class="flex items-center gap-4">
+        <!-- Logotipo da Escola -->
+        <div class="shrink-0 w-16 h-16 rounded-full bg-preto-900 border-2 border-amarelo-400 overflow-hidden flex items-center justify-center shadow-lg" aria-hidden="true">
+          <img src="emblema_xavier.jpg" alt="Brasão da Escola de Superdotados Prof. Xavier" class="w-full h-full object-cover">
+        </div>
+
+        <div>
+          <span class="inline-block bg-amarelo-400 text-preto-950 text-xs font-bold uppercase tracking-wider px-2.5 py-0.5 rounded-full mb-1">
+            Instituto Xavier • Salem Center
+          </span>
+          <h1 class="text-xl font-bold text-white sm:text-3xl leading-tight">
+            Escola de Superdotados Prof. Xavier
+          </h1>
+          <p class="mt-1 text-amarelo-400 font-semibold text-sm sm:text-base">
+            Aqui seu filho vira um gênio
+          </p>
+        </div>
       </div>
     </div>
   </header>
 
   <main id="conteudo-principal" class="w-full max-w-5xl mx-auto px-4 pb-24">
-    <nav class="mt-4 bg-white rounded-xl shadow-sm border border-blue-200 px-4 py-3" aria-label="Navegação principal">
+    <nav class="mt-4 bg-white rounded-xl shadow-sm border border-preto-200 px-4 py-3" aria-label="Navegação principal">
       <button
         type="button"
-        class="md:hidden inline-flex items-center gap-2 rounded-lg bg-blue-800 px-3 py-2 text-white font-semibold hover:bg-blue-900 focus:outline-none focus:ring-2 focus:ring-yellow-400"
+        class="md:hidden inline-flex items-center gap-2 rounded-lg bg-preto-950 px-3 py-2 text-amarelo-400 font-semibold hover:bg-preto-800 focus:outline-none focus:ring-2 focus:ring-amarelo-400"
         @click="menuAberto = !menuAberto"
         :aria-expanded="menuAberto.toString()"
         aria-controls="menu-principal"
@@ -94,38 +135,38 @@
       </button>
 
       <ul id="menu-principal"
-          class="mt-3 md:mt-0 md:flex md:gap-6 font-semibold text-blue-950"
+          class="mt-3 md:mt-0 md:flex md:gap-6 font-semibold text-preto-950"
           :class="menuAberto ? 'block space-y-2 md:space-y-0' : 'hidden md:flex'">
-        <li><a class="hover:text-blue-700 hover:underline decoration-yellow-400 decoration-2 underline-offset-4 focus:outline-none focus:ring-2 focus:ring-yellow-400 rounded px-1" href="#inicio">Início</a></li>
-        <li><a class="hover:text-blue-700 hover:underline decoration-yellow-400 decoration-2 underline-offset-4 focus:outline-none focus:ring-2 focus:ring-yellow-400 rounded px-1" href="#sobre">Vitrine</a></li>
-        <li><a class="hover:text-blue-700 hover:underline decoration-yellow-400 decoration-2 underline-offset-4 focus:outline-none focus:ring-2 focus:ring-yellow-400 rounded px-1" href="#contato">Carrinho</a></li>
-        <li><a class="hover:text-blue-700 hover:underline decoration-yellow-400 decoration-2 underline-offset-4 focus:outline-none focus:ring-2 focus:ring-yellow-400 rounded px-1" href="#inscricoes">Inscrições</a></li>
+        <li><a class="hover:text-preto-700 hover:underline decoration-amarelo-400 decoration-2 underline-offset-4 focus:outline-none focus:ring-2 focus:ring-amarelo-400 rounded px-1" href="#inicio">Início</a></li>
+        <li><a class="hover:text-preto-700 hover:underline decoration-amarelo-400 decoration-2 underline-offset-4 focus:outline-none focus:ring-2 focus:ring-amarelo-400 rounded px-1" href="#sobre">Vitrine</a></li>
+        <li><a class="hover:text-preto-700 hover:underline decoration-amarelo-400 decoration-2 underline-offset-4 focus:outline-none focus:ring-2 focus:ring-amarelo-400 rounded px-1" href="#contato">Carrinho</a></li>
+        <li><a class="hover:text-preto-700 hover:underline decoration-amarelo-400 decoration-2 underline-offset-4 focus:outline-none focus:ring-2 focus:ring-amarelo-400 rounded px-1" href="#inscricoes">Inscrições</a></li>
       </ul>
     </nav>
 
     <!-- Seção Início -->
     <section id="inicio" aria-labelledby="sec-intro"
-             class="bg-white rounded-xl shadow border-t-4 border-blue-800 p-6 mt-6">
-      <h2 id="sec-intro" class="text-xl font-bold text-blue-950">Boas-vindas</h2>
-      <p class="mt-2 text-blue-900">
-        Bem-vindo ao portal oficial da Escola Modelo Solidária. Acompanhe nossas atividades, apoie os materiais escolares e participe das oficinas comunitárias.
+             class="bg-white rounded-xl shadow border-t-4 border-preto-950 p-6 mt-6">
+      <h2 id="sec-intro" class="text-xl font-bold text-preto-950">Boas-vindas</h2>
+      <p class="mt-2 text-preto-800">
+        Bem-vindo ao portal oficial da Escola de Superdotados Prof. Xavier — Aqui seu filho virá um gênio. Acompanhe nossas atividades, apoie os materiais escolares e participe dos eventos.
       </p>
 
       <img
-        src="img/escola.jpg"
-        alt="Foto ilustrativa da fachada e atividades da Escola Modelo Solidária"
-        class="rounded-lg shadow mt-4 w-full h-64 object-cover border border-blue-200"
+        src="fachada_x-men.jpg"
+        alt="Foto ilustrativa da fachada e atividades da Escola de Superdotados Prof. Xavier"
+        class="rounded-lg shadow mt-4 w-full h-64 object-cover border border-preto-200"
       >
 
-      <div class="mt-5 p-4 rounded-lg bg-blue-50 border border-blue-200 flex flex-wrap items-center justify-between gap-4">
-        <p class="text-blue-950 font-medium">
+      <div class="mt-5 p-4 rounded-lg bg-preto-50 border border-preto-200 flex flex-wrap items-center justify-between gap-4">
+        <p class="text-preto-950 font-medium">
           Contador de visitas / interações:
-          <strong class="text-blue-800 text-lg ml-1">{{ contador }}</strong>
+          <strong class="text-preto-950 text-lg ml-1">{{ contador }}</strong>
         </p>
 
         <button
           type="button"
-          class="inline-flex items-center gap-2 rounded-lg bg-blue-800 px-4 py-2 text-white font-semibold hover:bg-blue-900 focus:outline-none focus:ring-2 focus:ring-yellow-400 transition"
+          class="inline-flex items-center gap-2 rounded-lg bg-preto-950 px-4 py-2 text-amarelo-400 font-semibold hover:bg-preto-800 focus:outline-none focus:ring-2 focus:ring-amarelo-400 transition"
           aria-label="Somar um ao contador de interações"
           @click="contador++">
           Somar +1
@@ -135,30 +176,32 @@
 
     <!-- Seção Vitrine -->
     <section id="sobre" aria-labelledby="vitrine"
-             class="bg-white rounded-xl shadow border-t-4 border-yellow-400 p-6 mt-6">
+             class="bg-white rounded-xl shadow border-t-4 border-amarelo-400 p-6 mt-6">
       <div class="flex items-center justify-between">
-        <h2 id="vitrine" class="text-xl font-bold text-blue-950">Vitrine Solidária</h2>
-        <span class="text-xs font-semibold bg-blue-100 text-blue-950 px-2.5 py-1 rounded-full">
-          Arrecadação Escolar
+        <h2 id="vitrine" class="text-xl font-bold text-preto-950">Vitrine Oficial</h2>
+        <span class="text-xs font-semibold bg-preto-950 text-amarelo-400 px-2.5 py-1 rounded-full">
+          Material Escolar • Atividade • Eventos
         </span>
       </div>
 
       <div class="mt-4 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
         <article v-for="p in produtos" :key="p.id"
-                 class="rounded-lg border border-blue-200 bg-blue-50/50 p-4 flex flex-col justify-between hover:border-blue-500 transition">
+                 class="rounded-lg border border-preto-200 bg-preto-50/50 p-4 flex flex-col justify-between hover:border-preto-950 transition">
           <div>
-            <img
-              :src="p.imagem"
-              :alt="p.alt || ('Imagem ilustrativa do produto ' + p.nome)"
-              class="rounded-lg shadow-sm mb-3 w-full h-36 object-cover border border-blue-200"
-            >
-            <h3 class="font-semibold text-blue-950 text-lg">{{ p.nome }}</h3>
-            <p class="text-blue-900 font-bold mt-1">R$ {{ p.preco.toFixed(2) }}</p>
+            <div class="rounded-lg shadow-sm mb-3 w-full h-36 bg-preto-950 border border-preto-900 flex items-center justify-center p-3">
+              <svg viewBox="0 0 120 90" class="w-24 h-20 text-amarelo-400" role="img" :aria-label="p.alt || ('Ilustração do produto ' + p.nome)">
+                <rect x="24" y="14" width="72" height="62" rx="6" fill="#18181b" stroke="currentColor" stroke-width="3" />
+                <line x1="38" y1="14" x2="38" y2="76" stroke="currentColor" stroke-width="2.5" />
+                <path d="M 52 32 L 62 32 L 68 41 L 74 32 L 84 32 L 73 46 L 84 60 L 74 60 L 68 51 L 62 60 L 52 60 L 63 46 Z" fill="currentColor" />
+              </svg>
+            </div>
+            <h3 class="font-semibold text-preto-950 text-lg">{{ p.nome }}</h3>
+            <p class="text-preto-900 font-bold mt-1">R$ {{ p.preco.toFixed(2) }}</p>
           </div>
 
           <button
             type="button"
-            class="mt-4 w-full rounded-lg bg-yellow-400 px-3 py-2 text-blue-950 font-semibold hover:bg-yellow-300 focus:outline-none focus:ring-2 focus:ring-blue-800 transition"
+            class="mt-4 w-full rounded-lg bg-amarelo-400 px-3 py-2 text-preto-950 font-semibold hover:bg-amarelo-300 focus:outline-none focus:ring-2 focus:ring-preto-950 transition"
             @click="adicionarCarrinho(p)"
             :aria-label="'Adicionar ' + p.nome + ' ao carrinho'">
             <span aria-hidden="true">+</span> Adicionar ao carrinho
@@ -169,27 +212,27 @@
 
     <!-- Seção Carrinho -->
     <section id="contato" aria-labelledby="carrinho"
-             class="bg-white rounded-xl shadow border-t-4 border-blue-800 p-6 mt-6">
+             class="bg-white rounded-xl shadow border-t-4 border-preto-950 p-6 mt-6">
       <div class="flex flex-wrap items-center justify-between gap-2">
-        <h2 id="carrinho" class="text-xl font-bold text-blue-950">Carrinho</h2>
-        <p class="text-sm text-blue-950 bg-yellow-100 border border-yellow-400 px-3 py-1 rounded-full">
-          Itens selecionados: <strong class="text-blue-950">{{ carrinho.length }}</strong>
+        <h2 id="carrinho" class="text-xl font-bold text-preto-950">Carrinho</h2>
+        <p class="text-sm text-preto-950 bg-amarelo-100 border border-amarelo-400 px-3 py-1 rounded-full">
+          Itens selecionados: <strong class="text-preto-950">{{ carrinho.length }}</strong>
         </p>
       </div>
 
-      <p v-if="carrinho.length === 0" class="mt-4 text-sm text-blue-900 italic">
+      <p v-if="carrinho.length === 0" class="mt-4 text-sm text-preto-900 italic">
         Nenhum item adicionado ao carrinho ainda.
       </p>
 
       <ul v-else class="mt-4 space-y-2">
         <li v-for="(c, idx) in carrinho" :key="idx"
-            class="flex items-center justify-between gap-3 rounded-lg bg-blue-50 border border-blue-200 px-4 py-2.5">
-          <span class="font-medium text-blue-950">
-            {{ c.nome }} — <strong class="text-blue-900">R$ {{ c.preco.toFixed(2) }}</strong>
+            class="flex items-center justify-between gap-3 rounded-lg bg-preto-50 border border-preto-200 px-4 py-2.5">
+          <span class="font-medium text-preto-950">
+            {{ c.nome }} — <strong class="text-preto-950">R$ {{ c.preco.toFixed(2) }}</strong>
           </span>
           <button
             type="button"
-            class="rounded-lg bg-blue-200 text-blue-950 font-semibold px-3 py-1 hover:bg-red-100 hover:text-red-900 focus:outline-none focus:ring-2 focus:ring-yellow-400 transition"
+            class="rounded-lg bg-preto-950 text-amarelo-400 font-semibold px-3 py-1 hover:bg-red-700 hover:text-white focus:outline-none focus:ring-2 focus:ring-amarelo-400 transition"
             @click="removerCarrinho(idx)"
             :aria-label="'Remover ' + c.nome + ' do carrinho'">
             Remover
@@ -197,9 +240,9 @@
         </li>
       </ul>
 
-      <div v-if="carrinho.length > 0" class="mt-4 pt-3 border-t border-blue-200 flex justify-between items-center">
-        <span class="font-semibold text-blue-950">Total estimado:</span>
-        <span class="text-lg font-bold text-blue-900">
+      <div v-if="carrinho.length > 0" class="mt-4 pt-3 border-t border-preto-200 flex justify-between items-center">
+        <span class="font-semibold text-preto-950">Total estimado:</span>
+        <span class="text-lg font-bold text-preto-950">
           R$ {{ totalCarrinho.toFixed(2) }}
         </span>
       </div>
@@ -207,17 +250,17 @@
 
     <!-- Seção Inscrições -->
     <section id="inscricoes" aria-labelledby="sec-inscricoes"
-             class="bg-white rounded-xl shadow border-t-4 border-yellow-400 p-6 mt-6">
+             class="bg-white rounded-xl shadow border-t-4 border-amarelo-400 p-6 mt-6">
       <div class="flex flex-wrap items-center justify-between gap-2">
-        <h2 id="sec-inscricoes" class="text-xl font-bold text-blue-950">Lista de Inscritos</h2>
-        <span class="text-xs font-semibold bg-yellow-100 text-blue-950 border border-yellow-400 px-2.5 py-1 rounded-full">
+        <h2 id="sec-inscricoes" class="text-xl font-bold text-preto-950">Lista de Inscritos</h2>
+        <span class="text-xs font-semibold bg-amarelo-100 text-preto-950 border border-amarelo-400 px-2.5 py-1 rounded-full">
           Oficinas &amp; Atividades
         </span>
       </div>
 
       <form @submit.prevent="adicionarInscrito" class="mt-4 grid gap-3 sm:grid-cols-3 items-end">
         <div>
-          <label for="nome-inscrito" class="block text-sm font-semibold text-blue-950 mb-1">
+          <label for="nome-inscrito" class="block text-sm font-semibold text-preto-950 mb-1">
             Nome:
           </label>
           <input
@@ -227,12 +270,12 @@
             name="nome-inscrito"
             required
             placeholder="Digite seu nome"
-            class="w-full rounded-lg border border-blue-300 bg-white px-3 py-2 text-blue-950 placeholder-slate-600 focus:border-blue-800 focus:outline-none focus:ring-2 focus:ring-yellow-400"
+            class="w-full rounded-lg border border-preto-300 bg-white px-3 py-2 text-preto-950 placeholder-preto-600 focus:border-preto-950 focus:outline-none focus:ring-2 focus:ring-amarelo-400"
           >
         </div>
 
         <div>
-          <label for="detalhe-inscrito" class="block text-sm font-semibold text-blue-950 mb-1">
+          <label for="detalhe-inscrito" class="block text-sm font-semibold text-preto-950 mb-1">
             Turma ou E-mail:
           </label>
           <input
@@ -241,14 +284,14 @@
             id="detalhe-inscrito"
             name="detalhe-inscrito"
             placeholder="Ex: Turma A ou e-mail"
-            class="w-full rounded-lg border border-blue-300 bg-white px-3 py-2 text-blue-950 placeholder-slate-600 focus:border-blue-800 focus:outline-none focus:ring-2 focus:ring-yellow-400"
+            class="w-full rounded-lg border border-preto-300 bg-white px-3 py-2 text-preto-950 placeholder-preto-600 focus:border-preto-950 focus:outline-none focus:ring-2 focus:ring-amarelo-400"
           >
         </div>
 
         <div>
           <button
             type="submit"
-            class="w-full rounded-lg bg-blue-800 px-4 py-2 text-white font-semibold hover:bg-blue-900 focus:outline-none focus:ring-2 focus:ring-yellow-400 transition"
+            class="w-full rounded-lg bg-preto-950 px-4 py-2 text-amarelo-400 font-semibold hover:bg-preto-800 focus:outline-none focus:ring-2 focus:ring-amarelo-400 transition"
             aria-label="Inscrever participante na lista">
             Inscrever Participante
           </button>
@@ -257,14 +300,14 @@
 
       <ul class="mt-4 space-y-2">
         <li v-for="(inscrito, idx) in inscritos" :key="idx"
-            class="flex items-center justify-between gap-3 rounded-lg bg-blue-50 border border-blue-200 px-4 py-2.5">
+            class="flex items-center justify-between gap-3 rounded-lg bg-preto-50 border border-preto-200 px-4 py-2.5">
           <div>
-            <p class="font-semibold text-blue-950">{{ inscrito.nome }}</p>
-            <p class="text-xs font-medium text-blue-900">{{ inscrito.detalhe }}</p>
+            <p class="font-semibold text-preto-950">{{ inscrito.nome }}</p>
+            <p class="text-xs font-medium text-preto-800">{{ inscrito.detalhe }}</p>
           </div>
           <button
             type="button"
-            class="rounded-lg bg-blue-200 text-blue-950 text-sm font-semibold px-3 py-1 hover:bg-red-100 hover:text-red-900 focus:outline-none focus:ring-2 focus:ring-yellow-400 transition"
+            class="rounded-lg bg-preto-950 text-amarelo-400 text-sm font-semibold px-3 py-1 hover:bg-red-700 hover:text-white focus:outline-none focus:ring-2 focus:ring-amarelo-400 transition"
             @click="removerInscrito(idx)"
             :aria-label="'Remover ' + inscrito.nome + ' da lista de inscritos'">
             Remover
@@ -272,15 +315,15 @@
         </li>
       </ul>
 
-      <p class="mt-4 font-medium text-slate-800">Total de inscritos: {{ inscritos.length }}</p>
+      <p class="mt-4 font-medium text-preto-900">Total de inscritos: {{ inscritos.length }}</p>
     </section>
 
   </main>
 
-  <footer class="w-full bg-blue-950 text-white border-t-4 border-yellow-400 mt-12">
+  <footer class="w-full bg-preto-950 text-white border-t-4 border-amarelo-400 mt-12">
     <div class="max-w-5xl mx-auto px-4 py-8 text-sm flex flex-col sm:flex-row justify-between items-center gap-2">
-      <p class="font-semibold text-white">Escola Modelo Solidária</p>
-      <p class="text-blue-100">2025 — Projeto de Extensão Front-end</p>
+      <p class="font-semibold text-amarelo-400">Escola de Superdotados Prof. Xavier</p>
+      <p class="text-preto-200">Aqui seu filho virá um gênio</p>
     </div>
   </footer>
 
